@@ -1,0 +1,1290 @@
+<!DOCTYPE html>
+<html lang="ru" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BARBERSHOP EST. 2015 — Мужской стиль с характером</title>
+
+  <!-- Inline SVG Favicon: эмблема BARBERSHOP EST. 2015 во вкладке браузера -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23171513' stroke='%23c8a96e' stroke-width='2.5'/%3E%3Ccircle cx='32' cy='32' r='25' fill='none' stroke='%23c8a96e' stroke-width='0.8' stroke-opacity='0.45'/%3E%3Cpath d='M20 18l24 28M44 18L20 46' stroke='%23c8a96e' stroke-width='2.2' stroke-linecap='round'/%3E%3Ccircle cx='20' cy='18' r='3.5' fill='none' stroke='%23c8a96e' stroke-width='2'/%3E%3Ccircle cx='44' cy='18' r='3.5' fill='none' stroke='%23c8a96e' stroke-width='2'/%3E%3Ccircle cx='32' cy='32' r='9' fill='%23171513' stroke='%23c8a96e' stroke-width='1.5'/%3E%3Ctext x='32' y='36.5' text-anchor='middle' font-family='Georgia,serif' font-weight='700' font-size='13' fill='%23f5f2eb'%3EB%3C/text%3E%3C/svg%3E" />
+
+  <!-- Google Fonts: Playfair Display, Inter, JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&family=Playfair+Display:ital,wght@0,600;0,700;1,400;1,600&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            bgDark: '#12110f',
+            bgCard: '#171513',
+            bgDeep: '#0e0d0c',
+            gold: '#c8a96e',
+            goldHover: '#d8bc82',
+            textMain: '#f5f2eb',
+            textMuted: '#8e887f',
+            lineSubtle: 'rgba(255, 255, 255, 0.08)',
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['"Inter"', 'system-ui', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #12110f;
+      color: #f5f2eb;
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Тонкий кастомный скроллбар */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0e0d0c;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #2b2722;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #c8a96e;
+    }
+
+    /* Вертикальный текст SCROLL */
+    .writing-vertical {
+      writing-mode: vertical-rl;
+      text-orientation: mixed;
+    }
+
+    /* Плавное появление контента */
+    .fade-in {
+      animation: fadeIn 0.35s ease-out forwards;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body class="bg-bgDark text-textMain antialiased selection:bg-gold selection:text-bgDeep">
+
+  <!-- ==================== ФИКСИРОВАННАЯ ШАПКА (HEADER) ==================== -->
+  <header id="main-header" class="fixed top-0 left-0 right-0 z-40 bg-bgDeep/90 backdrop-blur-md border-b border-white/[0.08] transition-all duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 h-20 flex items-center justify-between">
+      
+      <!-- Логотип -->
+      <a href="#hero" class="flex items-center gap-3.5 group">
+        <div class="w-11 h-11 rounded-full flex items-center justify-center transition-transform duration-300 group-hover:scale-105">
+          <!-- Фирменный inline SVG-логотип: герб, скрещённые ножницы и монограмма B -->
+          <svg class="w-11 h-11" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Логотип BARBERSHOP EST. 2015">
+            <circle cx="32" cy="32" r="30" fill="#171513" stroke="#c8a96e" stroke-width="1.8" />
+            <circle cx="32" cy="32" r="25" stroke="#c8a96e" stroke-width="0.8" stroke-opacity="0.45" stroke-dasharray="2 2" />
+            <!-- Скрещённые винтажные ножницы -->
+            <path d="M19 19L45 45M45 19L19 45" stroke="#c8a96e" stroke-width="2" stroke-linecap="round" />
+            <circle cx="18.5" cy="18.5" r="3.2" fill="#171513" stroke="#c8a96e" stroke-width="1.6" />
+            <circle cx="45.5" cy="18.5" r="3.2" fill="#171513" stroke="#c8a96e" stroke-width="1.6" />
+            <!-- Центральный медальон с монограммой B -->
+            <circle cx="32" cy="32" r="10.5" fill="#171513" stroke="#c8a96e" stroke-width="1.4" />
+            <text x="32" y="36.5" text-anchor="middle" font-family="'Playfair Display', Georgia, serif" font-weight="700" font-size="13.5" fill="#f5f2eb">B</text>
+            <!-- Верхняя и нижняя точки герба -->
+            <circle cx="32" cy="8.5" r="1.3" fill="#c8a96e" />
+            <circle cx="32" cy="55.5" r="1.3" fill="#c8a96e" />
+          </svg>
+        </div>
+        <div class="flex flex-col">
+          <span class="font-serif font-bold tracking-[0.18em] text-sm sm:text-base text-textMain leading-none">BARBERSHOP</span>
+          <span class="font-mono text-[10px] tracking-[0.25em] text-gold mt-1">EST. 2015</span>
+        </div>
+      </a>
+
+      <!-- Навигация (Desktop) -->
+      <nav class="hidden md:flex items-center gap-8" aria-label="Основная навигация">
+        <a href="#hero" data-nav="hero" class="nav-link font-mono text-[11px] tracking-[0.2em] uppercase text-gold transition-colors hover:text-gold">ГЛАВНАЯ</a>
+        <a href="#about" data-nav="about" class="nav-link font-mono text-[11px] tracking-[0.2em] uppercase text-textMuted transition-colors hover:text-textMain">УСЛУГИ</a>
+        <a href="#prices" data-nav="prices" class="nav-link font-mono text-[11px] tracking-[0.2em] uppercase text-textMuted transition-colors hover:text-textMain">ЦЕНЫ</a>
+        <a href="#portfolio" data-nav="portfolio" class="nav-link font-mono text-[11px] tracking-[0.2em] uppercase text-textMuted transition-colors hover:text-textMain">РАБОТЫ</a>
+        <a href="#contacts" data-nav="contacts" class="nav-link font-mono text-[11px] tracking-[0.2em] uppercase text-textMuted transition-colors hover:text-textMain">КОНТАКТЫ</a>
+      </nav>
+
+      <!-- Кнопка ЗАПИСАТЬСЯ + Мобильное меню -->
+      <div class="flex items-center gap-3">
+        <button
+          onclick="openBookingModal()"
+          class="hidden sm:inline-flex items-center justify-center px-5 py-2.5 border border-gold/80 text-gold font-mono text-[11px] tracking-[0.2em] uppercase rounded hover:bg-gold hover:text-bgDeep transition-all duration-200"
+        >
+          ЗАПИСАТЬСЯ
+        </button>
+
+        <!-- Бургер для мобильных -->
+        <button
+          id="mobile-menu-btn"
+          onclick="toggleMobileMenu()"
+          class="md:hidden p-2.5 rounded border border-white/10 text-textMain hover:border-gold hover:text-gold transition-colors"
+          aria-label="Открыть меню"
+        >
+          <svg id="burger-icon" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Выпадающее мобильное меню -->
+    <div id="mobile-menu" class="hidden md:hidden bg-bgDeep border-b border-white/[0.08] px-6 py-6 space-y-4">
+      <!-- Шапка мобильного меню с логотипом -->
+      <div class="flex items-center gap-3 pb-4 border-b border-white/[0.08]">
+        <svg class="w-9 h-9 flex-shrink-0" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <circle cx="32" cy="32" r="30" fill="#171513" stroke="#c8a96e" stroke-width="2" />
+          <circle cx="32" cy="32" r="24.5" stroke="#c8a96e" stroke-width="0.9" stroke-opacity="0.45" />
+          <path d="M19 19L45 45M45 19L19 45" stroke="#c8a96e" stroke-width="2.1" stroke-linecap="round" />
+          <circle cx="18.5" cy="18.5" r="3.2" fill="#171513" stroke="#c8a96e" stroke-width="1.6" />
+          <circle cx="45.5" cy="18.5" r="3.2" fill="#171513" stroke="#c8a96e" stroke-width="1.6" />
+          <circle cx="32" cy="32" r="10.5" fill="#171513" stroke="#c8a96e" stroke-width="1.4" />
+          <text x="32" y="36.5" text-anchor="middle" font-family="'Playfair Display', Georgia, serif" font-weight="700" font-size="13.5" fill="#f5f2eb">B</text>
+        </svg>
+        <div class="flex flex-col">
+          <span class="font-serif font-bold tracking-[0.18em] text-sm text-textMain leading-none">BARBERSHOP</span>
+          <span class="font-mono text-[9px] tracking-[0.25em] text-gold mt-1">EST. 2015</span>
+        </div>
+      </div>
+      <div class="flex flex-col space-y-3">
+        <a href="#hero" onclick="closeMobileMenu()" class="font-mono text-xs tracking-[0.2em] uppercase text-textMain hover:text-gold py-2">ГЛАВНАЯ</a>
+        <a href="#about" onclick="closeMobileMenu()" class="font-mono text-xs tracking-[0.2em] uppercase text-textMuted hover:text-gold py-2">УСЛУГИ</a>
+        <a href="#prices" onclick="closeMobileMenu()" class="font-mono text-xs tracking-[0.2em] uppercase text-textMuted hover:text-gold py-2">ЦЕНЫ</a>
+        <a href="#portfolio" onclick="closeMobileMenu()" class="font-mono text-xs tracking-[0.2em] uppercase text-textMuted hover:text-gold py-2">РАБОТЫ</a>
+        <a href="#contacts" onclick="closeMobileMenu()" class="font-mono text-xs tracking-[0.2em] uppercase text-textMuted hover:text-gold py-2">КОНТАКТЫ</a>
+      </div>
+      <button
+        onclick="closeMobileMenu(); openBookingModal();"
+        class="w-full py-3 bg-gold text-bgDeep font-mono text-xs font-medium tracking-[0.2em] uppercase rounded hover:bg-goldHover transition-colors"
+      >
+        ЗАПИСАТЬСЯ ОНЛАЙН
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- ==================== ПЕРВЫЙ ЭКРАН (HERO) ==================== -->
+    <section id="hero" class="relative min-h-screen flex items-center pt-20 overflow-hidden bg-bgDeep">
+      <!-- Фоновое изображение барбера за работой -->
+      <div class="absolute inset-0 z-0">
+        <img
+          src="https://images.unsplash.com/photo-1585747860715-2ba37e788b70?auto=format&fit=crop&w=1920&q=85"
+          alt="Барбер за работой"
+          onerror="this.src='https://placehold.co/1920x1080/12110f/c8a96e?text=BARBERSHOP+EST.+2015'"
+          class="w-full h-full object-cover object-center opacity-55"
+        />
+        <!-- Затемняющий градиент слева и снизу -->
+        <div class="absolute inset-0 bg-gradient-to-r from-[#0e0d0c] via-[#0e0d0c]/85 to-[#0e0d0c]/30"></div>
+        <div class="absolute inset-0 bg-gradient-to-t from-[#12110f] via-transparent to-[#0e0d0c]/50"></div>
+      </div>
+
+      <!-- Контент Hero -->
+      <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 w-full py-16">
+        <div class="relative pl-6 sm:pl-10 max-w-2xl">
+          <!-- Тонкая вертикальная золотая декоративная линия слева -->
+          <div class="absolute left-0 top-2 bottom-2 w-[1px] bg-gradient-to-b from-gold via-gold/40 to-transparent"></div>
+
+          <!-- Надзаголовок -->
+          <p class="font-mono text-[11px] sm:text-xs tracking-[0.25em] uppercase text-gold mb-6">
+            — МУЖСКОЙ СТИЛЬ С ХАРАКТЕРОМ
+          </p>
+
+          <!-- Крупный заголовок -->
+          <h1 class="font-serif text-5xl sm:text-6xl lg:text-7xl leading-[1.05] tracking-tight mb-7">
+            <span class="block font-bold text-textMain">Точность</span>
+            <span class="block italic font-normal text-gold my-1">в каждом</span>
+            <span class="block font-bold text-textMain">срезе</span>
+          </h1>
+
+          <!-- Подзаголовок -->
+          <p class="text-textMuted text-base sm:text-lg leading-relaxed max-w-lg mb-10 font-light">
+            Классический барбершоп с современным подходом. Только опытные мастера, проверенные техники и лучшие средства ухода.
+          </p>
+
+          <!-- Кнопки действий -->
+          <div class="flex flex-wrap items-center gap-4">
+            <a
+              href="#prices"
+              class="px-7 py-3.5 bg-gold text-bgDeep font-mono text-xs font-medium tracking-[0.2em] uppercase rounded hover:bg-goldHover transition-all duration-200 shadow-lg shadow-gold/10"
+            >
+              СМОТРЕТЬ ЦЕНЫ
+            </a>
+            <a
+              href="#portfolio"
+              class="px-7 py-3.5 border border-white/20 text-textMain font-mono text-xs tracking-[0.2em] uppercase rounded hover:border-gold hover:text-gold transition-all duration-200"
+            >
+              НАШИ РАБОТЫ
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Вертикальный индикатор SCROLL справа внизу -->
+      <a href="#about" class="hidden sm:flex flex-col items-center gap-4 absolute right-8 lg:right-12 bottom-10 z-10 group">
+        <span class="writing-vertical font-mono text-[10px] tracking-[0.3em] uppercase text-textMuted group-hover:text-gold transition-colors">
+          SCROLL
+        </span>
+        <span class="w-[1px] h-14 bg-gradient-to-b from-gold/80 to-transparent"></span>
+      </a>
+    </section>
+
+    <!-- ==================== РАЗДЕЛ 01 — О НАС ==================== -->
+    <section id="about" class="py-24 lg:py-32 bg-bgDark border-t border-white/[0.08]">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+          
+          <!-- Левая колонка: Фото инструментов с бейджем -->
+          <div class="lg:col-span-5 relative">
+            <div class="relative rounded-lg overflow-hidden border border-white/[0.08] bg-bgCard aspect-[4/5] shadow-2xl">
+              <img
+                src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=900&q=85"
+                alt="Инструменты барбера"
+                onerror="this.src='https://placehold.co/800x1000/171513/c8a96e?text=BARBER+TOOLS'"
+                class="w-full h-full object-cover"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-bgDeep/70 via-transparent to-transparent"></div>
+              
+              <!-- Бейдж в левом нижнем углу -->
+              <div class="absolute bottom-5 left-5 bg-bgDeep/90 backdrop-blur-sm border border-gold/40 px-4 py-2 rounded">
+                <span class="font-mono text-[10px] sm:text-xs tracking-[0.2em] uppercase text-gold">
+                  БОЛЕЕ 10 ЛЕТ ОПЫТА
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Правая колонка: Текст и статистика -->
+          <div class="lg:col-span-7">
+            <p class="font-mono text-xs tracking-[0.25em] uppercase text-gold mb-4">
+              01 — О НАС
+            </p>
+            <h2 class="font-serif text-4xl sm:text-5xl leading-[1.15] mb-8">
+              <span class="block font-bold text-textMain">Мы не просто стрижём —</span>
+              <span class="block italic font-normal text-textMuted mt-1">мы создаём образ</span>
+            </h2>
+
+            <div class="space-y-5 text-textMuted text-base leading-relaxed font-light max-w-xl">
+              <p>
+                Барбершоп основан в 2015 году настоящими ценителями мужского стиля. За эти годы мы обслужили тысячи клиентов и выработали свой подход к каждому посещению.
+              </p>
+              <p>
+                Наши мастера регулярно проходят обучение в России и за рубежом. Используем только профессиональные средства ухода от ведущих брендов.
+              </p>
+            </div>
+
+            <!-- Разделительная линия -->
+            <div class="h-[1px] w-full bg-white/[0.08] my-10"></div>
+
+            <!-- 3 показателя -->
+            <div class="grid grid-cols-3 gap-6">
+              <div>
+                <div class="font-serif text-3xl sm:text-4xl font-bold text-gold">10+</div>
+                <div class="font-mono text-[10px] sm:text-[11px] tracking-[0.2em] uppercase text-textMuted mt-2">ЛЕТ РАБОТЫ</div>
+              </div>
+              <div>
+                <div class="font-serif text-3xl sm:text-4xl font-bold text-gold">5K+</div>
+                <div class="font-mono text-[10px] sm:text-[11px] tracking-[0.2em] uppercase text-textMuted mt-2">КЛИЕНТОВ</div>
+              </div>
+              <div>
+                <div class="font-serif text-3xl sm:text-4xl font-bold text-gold">8</div>
+                <div class="font-mono text-[10px] sm:text-[11px] tracking-[0.2em] uppercase text-textMuted mt-2">МАСТЕРОВ</div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== РАЗДЕЛ 02 — ПРАЙС-ЛИСТ ==================== -->
+    <section id="prices" class="py-24 lg:py-32 bg-bgDeep border-t border-white/[0.08]">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
+        
+        <!-- Заголовок раздела -->
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
+          <div>
+            <p class="font-mono text-xs tracking-[0.25em] uppercase text-gold mb-4">
+              02 — ПРАЙС-ЛИСТ
+            </p>
+            <h2 class="font-serif text-4xl sm:text-5xl leading-[1.1]">
+              <span class="block font-bold text-textMain">Наши услуги</span>
+              <span class="block italic font-normal text-textMuted mt-1">и цены</span>
+            </h2>
+          </div>
+          <p class="text-textMuted text-sm leading-relaxed max-w-xs font-light">
+            Все работы выполняются опытными мастерами. Цены фиксированные, без скрытых доплат.
+          </p>
+        </div>
+
+        <!-- Интерактивные вкладки (табы) -->
+        <div class="flex flex-wrap gap-6 sm:gap-10 border-b border-white/[0.08] mb-10" role="tablist">
+          <button
+            onclick="switchPriceTab('haircuts')"
+            data-tab="haircuts"
+            class="price-tab pb-4 font-mono text-xs tracking-[0.2em] uppercase border-b-2 border-gold text-gold transition-all"
+          >
+            СТРИЖКИ
+          </button>
+          <button
+            onclick="switchPriceTab('beard')"
+            data-tab="beard"
+            class="price-tab pb-4 font-mono text-xs tracking-[0.2em] uppercase border-b-2 border-transparent text-textMuted hover:text-textMain transition-all"
+          >
+            БОРОДА
+          </button>
+          <button
+            onclick="switchPriceTab('complex')"
+            data-tab="complex"
+            class="price-tab pb-4 font-mono text-xs tracking-[0.2em] uppercase border-b-2 border-transparent text-textMuted hover:text-textMain transition-all"
+          >
+            КОМПЛЕКСЫ
+          </button>
+          <button
+            onclick="switchPriceTab('care')"
+            data-tab="care"
+            class="price-tab pb-4 font-mono text-xs tracking-[0.2em] uppercase border-b-2 border-transparent text-textMuted hover:text-textMain transition-all"
+          >
+            УХОД
+          </button>
+        </div>
+
+        <!-- Сетка услуг (рендерится через JS) -->
+        <div id="price-grid" class="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-2 mb-12">
+          <!-- Динамически заполняется -->
+        </div>
+
+        <!-- Нижняя панель прайса -->
+        <div class="pt-8 border-t border-white/[0.08] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
+          <p class="text-textMuted text-sm font-light">
+            Возможна предварительная запись онлайн или по телефону
+          </p>
+          <button
+            onclick="openBookingModal()"
+            class="px-7 py-3.5 bg-gold text-bgDeep font-mono text-xs font-medium tracking-[0.2em] uppercase rounded hover:bg-goldHover transition-all duration-200 inline-flex items-center gap-2"
+          >
+            <span>ЗАПИСАТЬСЯ</span>
+            <span>→</span>
+          </button>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ==================== РАЗДЕЛ 03 — ПОРТФОЛИО ==================== -->
+    <section id="portfolio" class="py-24 lg:py-32 bg-bgDark border-t border-white/[0.08]">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
+        
+        <!-- Заголовок -->
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
+          <div>
+            <p class="font-mono text-xs tracking-[0.25em] uppercase text-gold mb-4">
+              03 — ПОРТФОЛИО
+            </p>
+            <h2 class="font-serif text-4xl sm:text-5xl leading-[1.1]">
+              <span class="block font-bold text-textMain">Примеры</span>
+              <span class="block italic font-normal text-textMuted mt-1">наших работ</span>
+            </h2>
+          </div>
+          <p class="text-textMuted text-sm leading-relaxed max-w-xs font-light">
+            Каждая работа — это индивидуальный подход и внимание к деталям.
+          </p>
+        </div>
+
+        <!-- Асимметричная 3-колоночная сетка (Bento / Masonry) -->
+        <div id="portfolio-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 auto-rows-[240px] sm:auto-rows-[260px]">
+          <!-- Карточки рендерятся из JS для единой логики с лайтбоксом -->
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ==================== РАЗДЕЛ 04 — ЗАПИСЬ И АДРЕС ==================== -->
+    <section id="contacts" class="py-24 lg:py-32 bg-bgDeep border-t border-white/[0.08]">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
+        
+        <div class="mb-14">
+          <p class="font-mono text-xs tracking-[0.25em] uppercase text-gold mb-4">
+            04 — КОНТАКТЫ
+          </p>
+          <h2 class="font-serif text-4xl sm:text-5xl leading-[1.1]">
+            <span class="block font-bold text-textMain">Запись</span>
+            <span class="block italic font-normal text-textMuted mt-1">и адрес</span>
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16">
+          
+          <!-- Левая колонка: Контакты -->
+          <div class="lg:col-span-6 divide-y divide-white/[0.08] border-t border-b border-white/[0.08]">
+            <div class="py-6 grid grid-cols-1 sm:grid-cols-3 gap-2 items-baseline">
+              <span class="font-mono text-[11px] tracking-[0.2em] uppercase text-textMuted">АДРЕС</span>
+              <span class="sm:col-span-2 text-textMain font-light">ул. Большая Садовая, 12, Москва</span>
+            </div>
+            <div class="py-6 grid grid-cols-1 sm:grid-cols-3 gap-2 items-baseline">
+              <span class="font-mono text-[11px] tracking-[0.2em] uppercase text-textMuted">ТЕЛЕФОН</span>
+              <a href="tel:+74951234567" class="sm:col-span-2 text-textMain hover:text-gold transition-colors font-light">+7 (495) 123-45-67</a>
+            </div>
+            <div class="py-6 grid grid-cols-1 sm:grid-cols-3 gap-2 items-baseline">
+              <span class="font-mono text-[11px] tracking-[0.2em] uppercase text-textMuted">EMAIL</span>
+              <a href="mailto:hello@barbershop.ru" class="sm:col-span-2 text-textMain hover:text-gold transition-colors font-light">hello@barbershop.ru</a>
+            </div>
+            <div class="py-6 grid grid-cols-1 sm:grid-cols-3 gap-2 items-baseline">
+              <span class="font-mono text-[11px] tracking-[0.2em] uppercase text-textMuted">ЧАСЫ РАБОТЫ</span>
+              <div class="sm:col-span-2 text-textMain font-light space-y-1">
+                <div>Пн–Пт 10:00–21:00</div>
+                <div class="text-textMuted">Сб–Вс 11:00–20:00</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Правая колонка: Быстрая запись -->
+          <div class="lg:col-span-6">
+            <p class="font-mono text-xs tracking-[0.25em] uppercase text-gold mb-6">
+              БЫСТРАЯ ЗАПИСЬ
+            </p>
+            <form id="quick-booking-form" onsubmit="handleQuickBooking(event)" class="space-y-4">
+              <div>
+                <input
+                  type="text"
+                  id="quick-name"
+                  required
+                  placeholder="Ваше имя"
+                  class="w-full px-4 py-3.5 bg-bgCard border border-white/[0.08] rounded text-textMain placeholder-textMuted text-sm focus:outline-none focus:border-gold transition-colors"
+                />
+              </div>
+              <div>
+                <input
+                  type="tel"
+                  id="quick-phone"
+                  required
+                  placeholder="Телефон (+7 999 000-00-00)"
+                  class="w-full px-4 py-3.5 bg-bgCard border border-white/[0.08] rounded text-textMain placeholder-textMuted text-sm focus:outline-none focus:border-gold transition-colors"
+                />
+              </div>
+              <div>
+                <select
+                  id="quick-service"
+                  required
+                  class="w-full px-4 py-3.5 bg-bgCard border border-white/[0.08] rounded text-textMain text-sm focus:outline-none focus:border-gold transition-colors"
+                >
+                  <option value="" disabled selected>Выберите услугу</option>
+                  <option value="Мужская классическая стрижка">Мужская классическая стрижка — 1 200 ₽</option>
+                  <option value="Стрижка машинкой">Стрижка машинкой — 800 ₽</option>
+                  <option value="Стрижка + укладка">Стрижка + укладка — 1 600 ₽</option>
+                  <option value="Моделирование бороды">Моделирование бороды — 900 ₽</option>
+                  <option value="Королевское бритьё опасной бритвой">Королевское бритьё опасной бритвой — 1 400 ₽</option>
+                  <option value="Стрижка + моделирование бороды">Стрижка + моделирование бороды — 1 900 ₽</option>
+                  <option value="Royal Treatment">Royal Treatment — 2 800 ₽</option>
+                </select>
+              </div>
+              <button
+                type="submit"
+                class="w-full py-4 bg-gold text-bgDeep font-mono text-xs font-medium tracking-[0.2em] uppercase rounded hover:bg-goldHover transition-all duration-200"
+              >
+                ОТПРАВИТЬ ЗАПРОС
+              </button>
+            </form>
+          </div>
+
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== ПОДВАЛ (FOOTER) ==================== -->
+  <footer class="bg-bgDark border-t border-white/[0.08] py-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 flex flex-col md:flex-row items-center justify-between gap-6">
+      
+      <!-- Логотип -->
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-full flex items-center justify-center flex-shrink-0">
+          <svg class="w-9 h-9" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Логотип BARBERSHOP EST. 2015">
+            <circle cx="32" cy="32" r="30" fill="#12110f" stroke="#c8a96e" stroke-width="2" />
+            <circle cx="32" cy="32" r="24.5" stroke="#c8a96e" stroke-width="0.9" stroke-opacity="0.45" />
+            <path d="M19 19L45 45M45 19L19 45" stroke="#c8a96e" stroke-width="2.1" stroke-linecap="round" />
+            <circle cx="18.5" cy="18.5" r="3.2" fill="#12110f" stroke="#c8a96e" stroke-width="1.6" />
+            <circle cx="45.5" cy="18.5" r="3.2" fill="#12110f" stroke="#c8a96e" stroke-width="1.6" />
+            <circle cx="32" cy="32" r="10.5" fill="#12110f" stroke="#c8a96e" stroke-width="1.4" />
+            <text x="32" y="36.5" text-anchor="middle" font-family="'Playfair Display', Georgia, serif" font-weight="700" font-size="13.5" fill="#f5f2eb">B</text>
+          </svg>
+        </div>
+        <div>
+          <div class="font-serif font-bold tracking-[0.18em] text-xs text-textMain leading-none">BARBERSHOP</div>
+          <div class="font-mono text-[9px] tracking-[0.25em] text-gold mt-1">EST. 2015</div>
+        </div>
+      </div>
+
+      <!-- Копирайт -->
+      <p class="font-mono text-[11px] text-textMuted text-center">
+        © 2015–2026 Barbershop. Все права защищены.
+      </p>
+
+      <!-- Соцсети -->
+      <div class="flex items-center gap-6">
+        <a href="#contacts" class="font-mono text-[11px] tracking-[0.18em] text-textMuted hover:text-gold transition-colors">INSTAGRAM</a>
+        <a href="#contacts" class="font-mono text-[11px] tracking-[0.18em] text-textMuted hover:text-gold transition-colors">TELEGRAM</a>
+        <a href="#contacts" class="font-mono text-[11px] tracking-[0.18em] text-textMuted hover:text-gold transition-colors">ВКОНТАКТЕ</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== ЛАЙТБОКС ПОРТФОЛИО ==================== -->
+  <div id="lightbox-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 backdrop-blur-sm p-4" onclick="closeLightbox(event)">
+    <div class="relative max-w-3xl w-full bg-bgCard border border-white/10 rounded-lg overflow-hidden shadow-2xl" onclick="event.stopPropagation()">
+      <button
+        onclick="closeLightbox()"
+        class="absolute top-4 right-4 z-10 w-10 h-10 rounded-full bg-bgDeep/80 border border-white/10 text-textMain hover:border-gold hover:text-gold flex items-center justify-center transition-colors"
+        aria-label="Закрыть"
+      >
+        ✕
+      </button>
+      <div class="aspect-[16/10] bg-bgDeep overflow-hidden">
+        <img id="lightbox-img" src="" alt="" class="w-full h-full object-cover" />
+      </div>
+      <div class="p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <h3 id="lightbox-title" class="font-serif text-2xl font-bold text-textMain"></h3>
+          <p id="lightbox-price" class="font-mono text-xs tracking-[0.15em] text-gold mt-1"></p>
+        </div>
+        <button
+          id="lightbox-book-btn"
+          class="px-6 py-3 bg-gold text-bgDeep font-mono text-xs font-medium tracking-[0.2em] uppercase rounded hover:bg-goldHover transition-colors"
+        >
+          ЗАПИСАТЬСЯ НА ЭТУ СТРИЖКУ
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== МНОГОСТУПЕНЧАТОЕ МОДАЛЬНОЕ ОКНО ЗАПИСИ ==================== -->
+  <div id="booking-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4 overflow-y-auto" onclick="closeBookingModal(event)">
+    <div class="relative w-full max-w-2xl bg-bgCard border border-white/10 rounded-lg shadow-2xl my-8 overflow-hidden" onclick="event.stopPropagation()">
+      
+      <!-- Шапка модального окна -->
+      <div class="px-6 py-5 border-b border-white/[0.08] flex items-center justify-between bg-bgDeep">
+        <div class="flex items-center gap-3.5">
+          <!-- Компактная эмблема в шапке модалки -->
+          <svg class="w-10 h-10 flex-shrink-0" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <circle cx="32" cy="32" r="30" fill="#171513" stroke="#c8a96e" stroke-width="2" />
+            <circle cx="32" cy="32" r="24.5" stroke="#c8a96e" stroke-width="0.9" stroke-opacity="0.45" />
+            <path d="M19 19L45 45M45 19L19 45" stroke="#c8a96e" stroke-width="2.1" stroke-linecap="round" />
+            <circle cx="18.5" cy="18.5" r="3.2" fill="#171513" stroke="#c8a96e" stroke-width="1.6" />
+            <circle cx="45.5" cy="18.5" r="3.2" fill="#171513" stroke="#c8a96e" stroke-width="1.6" />
+            <circle cx="32" cy="32" r="10.5" fill="#171513" stroke="#c8a96e" stroke-width="1.4" />
+            <text x="32" y="36.5" text-anchor="middle" font-family="'Playfair Display', Georgia, serif" font-weight="700" font-size="13.5" fill="#f5f2eb">B</text>
+          </svg>
+          <div>
+            <span class="font-mono text-[10px] tracking-[0.25em] uppercase text-gold">ОНЛАЙН-ЗАПИСЬ</span>
+            <h3 id="modal-step-title" class="font-serif text-2xl font-bold text-textMain mt-0.5">Шаг 1. Выберите услугу</h3>
+          </div>
+        </div>
+        <button
+          onclick="closeBookingModal()"
+          class="w-9 h-9 rounded-full border border-white/10 text-textMuted hover:text-gold hover:border-gold flex items-center justify-center transition-colors"
+          aria-label="Закрыть окно записи"
+        >
+          ✕
+        </button>
+      </div>
+
+      <!-- Прогресс-бар шагов -->
+      <div id="modal-progress" class="grid grid-cols-4 border-b border-white/[0.08] bg-bgDeep/50">
+        <div data-step-ind="1" class="step-ind py-2.5 text-center font-mono text-[10px] tracking-[0.15em] uppercase border-b-2 border-gold text-gold">1. Услуга</div>
+        <div data-step-ind="2" class="step-ind py-2.5 text-center font-mono text-[10px] tracking-[0.15em] uppercase border-b-2 border-transparent text-textMuted">2. Мастер</div>
+        <div data-step-ind="3" class="step-ind py-2.5 text-center font-mono text-[10px] tracking-[0.15em] uppercase border-b-2 border-transparent text-textMuted">3. Дата</div>
+        <div data-step-ind="4" class="step-ind py-2.5 text-center font-mono text-[10px] tracking-[0.15em] uppercase border-b-2 border-transparent text-textMuted">4. Итог</div>
+      </div>
+
+      <!-- Тело модального окна (динамический контент шагов) -->
+      <div id="modal-body" class="p-6 max-h-[65vh] overflow-y-auto">
+        <!-- Заполняется через JS -->
+      </div>
+
+      <!-- Футер модального окна с кнопками Назад / Далее -->
+      <div id="modal-footer" class="px-6 py-4 border-t border-white/[0.08] bg-bgDeep flex items-center justify-between">
+        <button
+          id="modal-prev-btn"
+          onclick="prevStep()"
+          class="px-5 py-2.5 border border-white/15 text-textMuted font-mono text-xs tracking-[0.15em] uppercase rounded hover:border-gold hover:text-textMain transition-colors hidden"
+        >
+          ← НАЗАД
+        </button>
+        <div class="flex-1"></div>
+        <button
+          id="modal-next-btn"
+          onclick="nextStep()"
+          class="px-6 py-2.5 bg-gold text-bgDeep font-mono text-xs font-medium tracking-[0.18em] uppercase rounded hover:bg-goldHover transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
+        >
+          ДАЛЕЕ →
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== УВЕДОМЛЕНИЕ (TOAST) ==================== -->
+  <div id="toast" class="fixed bottom-6 right-6 z-50 hidden max-w-sm bg-bgCard border border-gold/60 text-textMain px-5 py-4 rounded-lg shadow-2xl fade-in">
+    <div class="flex items-start gap-3">
+      <span class="text-gold text-lg leading-none mt-0.5">✓</span>
+      <div>
+        <div id="toast-title" class="font-mono text-xs tracking-[0.15em] uppercase text-gold">УСПЕШНО</div>
+        <p id="toast-message" class="text-sm text-textMain/90 mt-1 font-light"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== JAVASCRIPT ЛОГИКА ==================== -->
+  <script>
+    // ---------- ДАННЫЕ ПРАЙС-ЛИСТА ----------
+    const servicesData = {
+      haircuts: {
+        label: 'СТРИЖКИ',
+        items: [
+          { id: 'h1', name: 'Мужская классическая стрижка', duration: '45 мин', price: 1200 },
+          { id: 'h2', name: 'Стрижка машинкой', duration: '30 мин', price: 800 },
+          { id: 'h3', name: 'Детская стрижка (до 12 лет)', duration: '30 мин', price: 700 },
+          { id: 'h4', name: 'Стрижка + укладка', duration: '60 мин', price: 1600 },
+        ],
+      },
+      beard: {
+        label: 'БОРОДА',
+        items: [
+          { id: 'b1', name: 'Моделирование бороды', duration: '30 мин', price: 900 },
+          { id: 'b2', name: 'Королевское бритьё опасной бритвой', duration: '45 мин', price: 1400 },
+          { id: 'b3', name: 'Коррекция бороды и усов', duration: '20 мин', price: 600 },
+          { id: 'b4', name: 'Камуфляж седины бороды', duration: '30 мин', price: 1000 },
+        ],
+      },
+      complex: {
+        label: 'КОМПЛЕКСЫ',
+        items: [
+          { id: 'c1', name: 'Стрижка + моделирование бороды', duration: '75 мин', price: 1900 },
+          { id: 'c2', name: 'Отец и сын', duration: '75 мин', price: 1700 },
+          { id: 'c3', name: 'Royal Treatment — стрижка, бритьё, уход', duration: '90 мин', price: 2800 },
+          { id: 'c4', name: 'Стрижка + чёрная маска', duration: '60 мин', price: 1700 },
+        ],
+      },
+      care: {
+        label: 'УХОД',
+        items: [
+          { id: 'u1', name: 'Чёрная маска для лица', duration: '25 мин', price: 700 },
+          { id: 'u2', name: 'Восковая депиляция зон', duration: '15 мин', price: 500 },
+          { id: 'u3', name: 'Тонирование головы', duration: '30 мин', price: 1100 },
+          { id: 'u4', name: 'Укладка премиум-стайлингом', duration: '20 мин', price: 500 },
+        ],
+      },
+    };
+
+    // ---------- ДАННЫЕ ПОРТФОЛИО (9 РАБОТ, BENTO-СЕТКА) ----------
+    const portfolioItems = [
+      {
+        title: 'Скин-фейд',
+        price: 'от 1 200 ₽',
+        serviceName: 'Мужская классическая стрижка',
+        span: 'lg:row-span-2',
+        img: 'https://images.unsplash.com/photo-1599351431202-1e0f0137899a?auto=format&fit=crop&w=800&q=80',
+      },
+      {
+        title: 'Текстурный кроп',
+        price: 'от 1 400 ₽',
+        serviceName: 'Стрижка + укладка',
+        span: '',
+        img: 'https://images.unsplash.com/photo-1605497788044-5a32c7078486?auto=format&fit=crop&w=800&q=80',
+      },
+      {
+        title: 'Классический андеркат',
+        price: 'от 1 400 ₽',
+        serviceName: 'Мужская классическая стрижка',
+        span: '',
+        img: 'https://images.unsplash.com/photo-1621605815971-fbc98d665033?auto=format&fit=crop&w=800&q=80',
+      },
+      {
+        title: 'Помпадур',
+        price: 'от 1 500 ₽',
+        serviceName: 'Стрижка + укладка',
+        span: '',
+        img: 'https://images.unsplash.com/photo-1622286342621-4bd786c2447c?auto=format&fit=crop&w=800&q=80',
+      },
+      {
+        title: 'Базз-стрижка',
+        price: 'от 800 ₽',
+        serviceName: 'Стрижка машинкой',
+        span: 'lg:row-span-2',
+        img: 'https://images.unsplash.com/photo-1593702295094-aea22597af65?auto=format&fit=crop&w=800&q=80',
+      },
+      {
+        title: 'Стрижка + борода',
+        price: 'от 2 200 ₽',
+        serviceName: 'Стрижка + моделирование бороды',
+        span: '',
+        img: 'https://images.unsplash.com/photo-1534297635766-a262cdcb8ee4?auto=format&fit=crop&w=800&q=80',
+      },
+      {
+        title: 'Андеркат с бородой',
+        price: 'от 2 400 ₽',
+        serviceName: 'Стрижка + моделирование бороды',
+        span: '',
+        img: 'https://images.unsplash.com/photo-1517832606299-7ae9b720a186?auto=format&fit=crop&w=800&q=80',
+      },
+      {
+        title: 'Французский кроп',
+        price: 'от 1 300 ₽',
+        serviceName: 'Мужская классическая стрижка',
+        span: '',
+        img: 'https://images.unsplash.com/photo-1567894340315-735d7c361db0?auto=format&fit=crop&w=800&q=80',
+      },
+      {
+        title: 'Royal Treatment',
+        price: 'от 2 800 ₽',
+        serviceName: 'Royal Treatment — стрижка, бритьё, уход',
+        span: '',
+        img: 'https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=800&q=80',
+      },
+    ];
+
+    // ---------- ДАННЫЕ МАСТЕРОВ (4 БАРБЕРА) ----------
+    const barbers = [
+      { id: 'm1', name: 'Алексей Волков', role: 'Топ-барбер • 9 лет опыта', rating: '5.0', spec: 'Классика, фейд, опасная бритва' },
+      { id: 'm2', name: 'Дмитрий Соколов', role: 'Старший барбер • 7 лет опыта', rating: '4.9', spec: 'Моделирование бороды, кроп' },
+      { id: 'm3', name: 'Максим Орлов', role: 'Барбер-стилист • 6 лет опыта', rating: '4.9', spec: 'Удлинённые стрижки, укладка' },
+      { id: 'm4', name: 'Артём Громов', role: 'Барбер • 5 лет опыта', rating: '4.8', spec: 'Скин-фейд, андеркат, уход' },
+    ];
+
+    const timeSlots = ['10:00', '11:30', '13:00', '14:30', '16:00', '17:30', '19:00', '20:00'];
+
+    // Форматирование цены
+    function formatPrice(num) {
+      return num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' ₽';
+    }
+
+    // ---------- РЕНДЕР ПРАЙС-ЛИСТА ----------
+    function switchPriceTab(categoryKey) {
+      // Обновляем активный таб
+      document.querySelectorAll('.price-tab').forEach((btn) => {
+        const isActive = btn.dataset.tab === categoryKey;
+        btn.classList.toggle('border-gold', isActive);
+        btn.classList.toggle('text-gold', isActive);
+        btn.classList.toggle('border-transparent', !isActive);
+        btn.classList.toggle('text-textMuted', !isActive);
+      });
+
+      const grid = document.getElementById('price-grid');
+      const items = servicesData[categoryKey].items;
+      grid.innerHTML = items
+        .map(
+          (item) => `
+          <div
+            onclick="openBookingModal('${item.name}')"
+            class="group py-6 border-b border-white/[0.08] flex items-start justify-between gap-4 cursor-pointer hover:bg-white/[0.02] px-2 -mx-2 rounded transition-colors fade-in"
+          >
+            <div>
+              <h3 class="text-textMain font-normal text-base group-hover:text-gold transition-colors">${item.name}</h3>
+              <p class="font-mono text-xs text-textMuted mt-1.5">${item.duration}</p>
+            </div>
+            <div class="font-mono text-base text-gold whitespace-nowrap font-medium">
+              ${formatPrice(item.price)}
+            </div>
+          </div>
+        `
+        )
+        .join('');
+    }
+
+    // ---------- РЕНДЕР ПОРТФОЛИО ----------
+    function renderPortfolio() {
+      const grid = document.getElementById('portfolio-grid');
+      grid.innerHTML = portfolioItems
+        .map(
+          (item, index) => `
+          <div
+            onclick="openLightbox(${index})"
+            class="group relative rounded-lg overflow-hidden border border-white/[0.08] bg-bgCard cursor-pointer ${item.span}"
+          >
+            <img
+              src="${item.img}"
+              alt="${item.title}"
+              loading="lazy"
+              onerror="this.src='https://placehold.co/600x800/171513/c8a96e?text=${encodeURIComponent(item.title)}'"
+              class="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-bgDeep/90 via-bgDeep/20 to-transparent"></div>
+            <div class="absolute bottom-4 left-5 right-5">
+              <h3 class="font-serif text-lg font-bold text-textMain group-hover:text-gold transition-colors">${item.title}</h3>
+              <p class="font-mono text-[11px] tracking-[0.15em] text-gold mt-0.5">${item.price}</p>
+            </div>
+          </div>
+        `
+        )
+        .join('');
+    }
+
+    // ---------- ЛАЙТБОКС ----------
+    function openLightbox(index) {
+      const item = portfolioItems[index];
+      document.getElementById('lightbox-img').src = item.img;
+      document.getElementById('lightbox-title').textContent = item.title;
+      document.getElementById('lightbox-price').textContent = item.price;
+      document.getElementById('lightbox-book-btn').onclick = () => {
+        closeLightbox();
+        openBookingModal(item.serviceName);
+      };
+      const modal = document.getElementById('lightbox-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeLightbox(e) {
+      if (e && e.target !== e.currentTarget) return;
+      const modal = document.getElementById('lightbox-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    // ---------- МОБИЛЬНОЕ МЕНЮ ----------
+    function toggleMobileMenu() {
+      document.getElementById('mobile-menu').classList.toggle('hidden');
+    }
+    function closeMobileMenu() {
+      document.getElementById('mobile-menu').classList.add('hidden');
+    }
+
+    // ---------- БЫСТРАЯ ЗАПИСЬ (ФОРМА В КОНТАКТАХ) ----------
+    function handleQuickBooking(event) {
+      event.preventDefault();
+      const name = document.getElementById('quick-name').value.trim();
+      const phone = document.getElementById('quick-phone').value.trim();
+      const service = document.getElementById('quick-service').value;
+
+      if (!name || !phone || !service) return;
+
+      showToast(
+        'ЗАЯВКА ОТПРАВЛЕНА',
+        `${name}, мы получили запрос на «${service}». Администратор перезвонит в течение 10 минут.`
+      );
+      event.target.reset();
+    }
+
+    // ---------- TOAST УВЕДОМЛЕНИЕ ----------
+    let toastTimer;
+    function showToast(title, message) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-title').textContent = title;
+      document.getElementById('toast-message').textContent = message;
+      toast.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+      }, 4500);
+    }
+
+    // ---------- МНОГОСТУПЕНЧАТАЯ ЗАПИСЬ (4 ШАГА) ----------
+    let bookingState = {
+      step: 1,
+      service: null,
+      barber: null,
+      date: null,
+      time: null,
+      clientName: '',
+      clientPhone: '',
+      bookingCode: '',
+    };
+
+    // Генерация ближайших 7 дней
+    function getUpcomingDates() {
+      const days = ['Вс', 'Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб'];
+      const months = ['янв', 'фев', 'мар', 'апр', 'май', 'июн', 'июл', 'авг', 'сен', 'окт', 'ноя', 'дек'];
+      const list = [];
+      const now = new Date();
+      for (let i = 0; i < 7; i++) {
+        const d = new Date(now);
+        d.setDate(now.getDate() + i);
+        list.push({
+          value: d.toISOString().split('T')[0],
+          dayName: i === 0 ? 'Сегодня' : i === 1 ? 'Завтра' : days[d.getDay()],
+          label: `${d.getDate()} ${months[d.getMonth()]}`,
+        });
+      }
+      return list;
+    }
+
+    function openBookingModal(preselectedServiceName = null) {
+      bookingState = {
+        step: 1,
+        service: null,
+        barber: null,
+        date: getUpcomingDates()[0].value,
+        time: null,
+        clientName: '',
+        clientPhone: '',
+        bookingCode: '',
+      };
+
+      // Если передана услуга (из прайса или лайтбокса), выбираем её автоматически
+      if (preselectedServiceName) {
+        for (const cat of Object.values(servicesData)) {
+          const found = cat.items.find((s) => s.name === preselectedServiceName);
+          if (found) {
+            bookingState.service = found;
+            break;
+          }
+        }
+      }
+
+      const modal = document.getElementById('booking-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+      renderBookingStep();
+    }
+
+    function closeBookingModal(e) {
+      if (e && e.target !== e.currentTarget) return;
+      const modal = document.getElementById('booking-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    function renderBookingStep() {
+      const body = document.getElementById('modal-body');
+      const title = document.getElementById('modal-step-title');
+      const prevBtn = document.getElementById('modal-prev-btn');
+      const nextBtn = document.getElementById('modal-next-btn');
+      const footer = document.getElementById('modal-footer');
+      const progress = document.getElementById('modal-progress');
+
+      // Обновление индикаторов шагов
+      document.querySelectorAll('.step-ind').forEach((el) => {
+        const s = Number(el.dataset.stepInd);
+        const active = s === bookingState.step;
+        const done = s < bookingState.step;
+        el.classList.toggle('border-gold', active || done);
+        el.classList.toggle('text-gold', active || done);
+        el.classList.toggle('border-transparent', !active && !done);
+        el.classList.toggle('text-textMuted', !active && !done);
+      });
+
+      footer.classList.remove('hidden');
+      progress.classList.remove('hidden');
+      prevBtn.classList.toggle('hidden', bookingState.step === 1);
+
+      // ШАГ 1: Выбор услуги
+      if (bookingState.step === 1) {
+        title.textContent = 'Шаг 1. Выберите услугу';
+        nextBtn.textContent = 'ДАЛЕЕ →';
+        nextBtn.disabled = !bookingState.service;
+
+        body.innerHTML = Object.entries(servicesData)
+          .map(
+            ([key, cat]) => `
+            <div class="mb-6 last:mb-0">
+              <h4 class="font-mono text-[11px] tracking-[0.2em] uppercase text-gold mb-3">${cat.label}</h4>
+              <div class="space-y-2">
+                ${cat.items
+                  .map((item) => {
+                    const selected = bookingState.service && bookingState.service.id === item.id;
+                    return `
+                    <div
+                      onclick="selectService('${key}', '${item.id}')"
+                      class="p-3.5 rounded border cursor-pointer flex items-center justify-between transition-all ${
+                        selected
+                          ? 'border-gold bg-gold/10'
+                          : 'border-white/[0.08] bg-bgDeep/60 hover:border-white/25'
+                      }"
+                    >
+                      <div>
+                        <div class="text-sm text-textMain">${item.name}</div>
+                        <div class="font-mono text-[11px] text-textMuted mt-0.5">${item.duration}</div>
+                      </div>
+                      <div class="font-mono text-sm text-gold">${formatPrice(item.price)}</div>
+                    </div>
+                  `;
+                  })
+                  .join('')}
+              </div>
+            </div>
+          `
+          )
+          .join('');
+      }
+
+      // ШАГ 2: Выбор мастера
+      else if (bookingState.step === 2) {
+        title.textContent = 'Шаг 2. Выберите мастера';
+        nextBtn.textContent = 'ДАЛЕЕ →';
+        nextBtn.disabled = !bookingState.barber;
+
+        body.innerHTML = `
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+            ${barbers
+              .map((b) => {
+                const selected = bookingState.barber && bookingState.barber.id === b.id;
+                return `
+                <div
+                  onclick="selectBarber('${b.id}')"
+                  class="p-4 rounded-lg border cursor-pointer transition-all ${
+                    selected
+                      ? 'border-gold bg-gold/10'
+                      : 'border-white/[0.08] bg-bgDeep/60 hover:border-white/25'
+                  }"
+                >
+                  <div class="flex items-center justify-between mb-1.5">
+                    <h4 class="font-serif text-lg font-bold text-textMain">${b.name}</h4>
+                    <span class="font-mono text-xs text-gold">★ ${b.rating}</span>
+                  </div>
+                  <p class="font-mono text-[11px] text-gold/80 mb-2">${b.role}</p>
+                  <p class="text-xs text-textMuted font-light">${b.spec}</p>
+                </div>
+              `;
+              })
+              .join('')}
+          </div>
+        `;
+      }
+
+      // ШАГ 3: Выбор даты и времени
+      else if (bookingState.step === 3) {
+        title.textContent = 'Шаг 3. Дата и время';
+        nextBtn.textContent = 'ДАЛЕЕ →';
+        nextBtn.disabled = !(bookingState.date && bookingState.time);
+
+        const dates = getUpcomingDates();
+        body.innerHTML = `
+          <div class="mb-6">
+            <p class="font-mono text-[11px] tracking-[0.2em] uppercase text-textMuted mb-3">ВЫБЕРИТЕ ДАТУ</p>
+            <div class="grid grid-cols-4 sm:grid-cols-7 gap-2">
+              ${dates
+                .map((d) => {
+                  const selected = bookingState.date === d.value;
+                  return `
+                  <button
+                    type="button"
+                    onclick="selectDate('${d.value}')"
+                    class="py-2.5 px-1 rounded border text-center transition-all ${
+                      selected
+                        ? 'border-gold bg-gold text-bgDeep font-medium'
+                        : 'border-white/[0.08] bg-bgDeep/60 text-textMain hover:border-gold/50'
+                    }"
+                  >
+                    <div class="font-mono text-[10px] uppercase opacity-80">${d.dayName}</div>
+                    <div class="text-xs mt-1">${d.label}</div>
+                  </button>
+                `;
+                })
+                .join('')}
+            </div>
+          </div>
+
+          <div>
+            <p class="font-mono text-[11px] tracking-[0.2em] uppercase text-textMuted mb-3">СВОБОДНОЕ ВРЕМЯ</p>
+            <div class="grid grid-cols-4 gap-2.5">
+              ${timeSlots
+                .map((t) => {
+                  const selected = bookingState.time === t;
+                  return `
+                  <button
+                    type="button"
+                    onclick="selectTime('${t}')"
+                    class="py-3 rounded border font-mono text-xs transition-all ${
+                      selected
+                        ? 'border-gold bg-gold text-bgDeep font-medium'
+                        : 'border-white/[0.08] bg-bgDeep/60 text-textMain hover:border-gold/50'
+                    }"
+                  >
+                    ${t}
+                  </button>
+                `;
+                })
+                .join('')}
+            </div>
+          </div>
+        `;
+      }
+
+      // ШАГ 4: Контакты и сводка
+      else if (bookingState.step === 4) {
+        title.textContent = 'Шаг 4. Подтверждение записи';
+        nextBtn.textContent = 'ПОДТВЕРДИТЬ ЗАПИСЬ';
+        nextBtn.disabled = false;
+
+        body.innerHTML = `
+          <div class="p-4 rounded-lg bg-bgDeep border border-white/[0.08] mb-6 space-y-2.5 text-sm">
+            <div class="flex justify-between">
+              <span class="text-textMuted">Услуга:</span>
+              <span class="text-textMain font-medium text-right">${bookingState.service.name}</span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-textMuted">Мастер:</span>
+              <span class="text-textMain">${bookingState.barber.name}</span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-textMuted">Дата и время:</span>
+              <span class="font-mono text-gold">${bookingState.date} в ${bookingState.time}</span>
+            </div>
+            <div class="pt-2.5 border-t border-white/[0.08] flex justify-between items-baseline">
+              <span class="font-mono text-xs uppercase text-textMuted">ИТОГО</span>
+              <span class="font-mono text-lg text-gold font-medium">${formatPrice(bookingState.service.price)}</span>
+            </div>
+          </div>
+
+          <div class="space-y-4">
+            <div>
+              <label class="block font-mono text-[10px] tracking-[0.2em] uppercase text-textMuted mb-1.5">ВАШЕ ИМЯ</label>
+              <input
+                type="text"
+                id="modal-client-name"
+                value="${bookingState.clientName}"
+                oninput="bookingState.clientName = this.value"
+                placeholder="Иван"
+                class="w-full px-4 py-3 bg-bgDeep border border-white/10 rounded text-textMain text-sm focus:outline-none focus:border-gold"
+              />
+            </div>
+            <div>
+              <label class="block font-mono text-[10px] tracking-[0.2em] uppercase text-textMuted mb-1.5">ТЕЛЕФОН</label>
+              <input
+                type="tel"
+                id="modal-client-phone"
+                value="${bookingState.clientPhone}"
+                oninput="bookingState.clientPhone = this.value"
+                placeholder="+7 (999) 123-45-67"
+                class="w-full px-4 py-3 bg-bgDeep border border-white/10 rounded text-textMain text-sm focus:outline-none focus:border-gold"
+              />
+            </div>
+            <p id="modal-error" class="text-xs text-red-400 hidden">Пожалуйста, введите ваше имя и номер телефона.</p>
+          </div>
+        `;
+      }
+
+      // ШАГ 5: Успешное подтверждение с номером брони
+      else if (bookingState.step === 5) {
+        title.textContent = 'Запись подтверждена';
+        footer.classList.add('hidden');
+        progress.classList.add('hidden');
+
+        body.innerHTML = `
+          <div class="text-center py-6 fade-in">
+            <!-- Фирменная эмблема на финальном билете подтверждения -->
+            <div class="flex flex-col items-center justify-center mb-5">
+              <svg class="w-16 h-16 mb-3" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="BARBERSHOP EST. 2015">
+                <circle cx="32" cy="32" r="30" fill="#12110f" stroke="#c8a96e" stroke-width="2" />
+                <circle cx="32" cy="32" r="24.5" stroke="#c8a96e" stroke-width="0.9" stroke-opacity="0.5" stroke-dasharray="2 2" />
+                <path d="M19 19L45 45M45 19L19 45" stroke="#c8a96e" stroke-width="2.1" stroke-linecap="round" />
+                <circle cx="18.5" cy="18.5" r="3.2" fill="#12110f" stroke="#c8a96e" stroke-width="1.6" />
+                <circle cx="45.5" cy="18.5" r="3.2" fill="#12110f" stroke="#c8a96e" stroke-width="1.6" />
+                <circle cx="32" cy="32" r="10.5" fill="#12110f" stroke="#c8a96e" stroke-width="1.4" />
+                <text x="32" y="36.5" text-anchor="middle" font-family="'Playfair Display', Georgia, serif" font-weight="700" font-size="13.5" fill="#f5f2eb">B</text>
+                <circle cx="32" cy="8.5" r="1.4" fill="#c8a96e" />
+                <circle cx="32" cy="55.5" r="1.4" fill="#c8a96e" />
+              </svg>
+              <span class="font-serif font-bold tracking-[0.2em] text-xs text-textMain">BARBERSHOP</span>
+              <span class="font-mono text-[9px] tracking-[0.28em] text-gold mt-0.5">EST. 2015</span>
+            </div>
+            <p class="font-mono text-xs tracking-[0.25em] uppercase text-gold mb-2">НОМЕР БРОНИ: ${bookingState.bookingCode}</p>
+            <h4 class="font-serif text-3xl font-bold text-textMain mb-3">Ждём вас, ${bookingState.clientName}!</h4>
+            <p class="text-sm text-textMuted max-w-md mx-auto leading-relaxed mb-6">
+              Вы записаны на <span class="text-textMain">${bookingState.service.name}</span> к мастеру <span class="text-textMain">${bookingState.barber.name}</span> на <span class="text-gold font-mono">${bookingState.date} в ${bookingState.time}</span>.
+            </p>
+            <p class="font-mono text-[11px] text-textMuted mb-8">ул. Большая Садовая, 12, Москва • +7 (495) 123-45-67</p>
+            <button
+              onclick="closeBookingModal()"
+              class="px-8 py-3 bg-gold text-bgDeep font-mono text-xs font-medium tracking-[0.2em] uppercase rounded hover:bg-goldHover transition-colors"
+            >
+              ОТЛИЧНО
+            </button>
+          </div>
+        `;
+      }
+    }
+
+    function selectService(catKey, id) {
+      bookingState.service = servicesData[catKey].items.find((i) => i.id === id);
+      renderBookingStep();
+    }
+    function selectBarber(id) {
+      bookingState.barber = barbers.find((b) => b.id === id);
+      renderBookingStep();
+    }
+    function selectDate(dateVal) {
+      bookingState.date = dateVal;
+      renderBookingStep();
+    }
+    function selectTime(timeVal) {
+      bookingState.time = timeVal;
+      renderBookingStep();
+    }
+
+    function nextStep() {
+      if (bookingState.step === 4) {
+        if (!bookingState.clientName.trim() || !bookingState.clientPhone.trim()) {
+          document.getElementById('modal-error').classList.remove('hidden');
+          return;
+        }
+        bookingState.bookingCode = '#BRB-' + Math.floor(1000 + Math.random() * 9000);
+        bookingState.step = 5;
+        renderBookingStep();
+        return;
+      }
+      bookingState.step += 1;
+      renderBookingStep();
+    }
+
+    function prevStep() {
+      if (bookingState.step > 1) {
+        bookingState.step -= 1;
+        renderBookingStep();
+      }
+    }
+
+    // ---------- ПОДСВЕТКА АКТИВНОГО РАЗДЕЛА ПРИ СКРОЛЛЕ ----------
+    function updateActiveNav() {
+      const sections = ['hero', 'about', 'prices', 'portfolio', 'contacts'];
+      const scrollPos = window.scrollY + 140;
+
+      let current = 'hero';
+      for (const id of sections) {
+        const el = document.getElementById(id);
+        if (el && el.offsetTop <= scrollPos) {
+          current = id;
+        }
+      }
+
+      document.querySelectorAll('.nav-link').forEach((link) => {
+        const isActive = link.dataset.nav === current;
+        link.classList.toggle('text-gold', isActive);
+        link.classList.toggle('text-textMuted', !isActive);
+      });
+    }
+
+    // ---------- ИНИЦИАЛИЗАЦИЯ ----------
+    window.addEventListener('DOMContentLoaded', () => {
+      switchPriceTab('haircuts');
+      renderPortfolio();
+      updateActiveNav();
+    });
+    window.addEventListener('scroll', updateActiveNav);
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeLightbox();
+        closeBookingModal();
+      }
+    });
+  </script>
+</body>
+</html>
